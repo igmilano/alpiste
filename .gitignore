@@ -1,0 +1,24 @@
+# PlatformIO
+.pio/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Blender backups
+*.blend1
+*.blend2
+*.blend@
+
+# Case renders (the STLs stay tracked)
+case/build/**/*.png
+
+# macOS
+.DS_Store
+._*
+
+# BirDIY original files, kept locally only
+referencia/
