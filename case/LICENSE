@@ -1,0 +1,28 @@
+alpiste enclosure
+Copyright (c) 2026 <COPYRIGHT HOLDER>
+
+The printable hardware in this directory (the Blender scripts that model the
+enclosure and everything they produce, including the files in build/) is
+licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0).
+
+  Summary:    https://creativecommons.org/licenses/by-sa/4.0/
+  Legal code: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Attribution
+
+This enclosure is an adaptation of "BirDIY" by jaycapy, published on
+Thingiverse at https://www.thingiverse.com/thing:7398266 and licensed under
+Creative Commons Attribution-ShareAlike. The base meshes in meshes/ come
+from that design; the scripts modify them. Changes from BirDIY: a thinner
+front, an interior redesigned for the alpiste electronics, a mechanical
+stop, a dovetail wall mount, a desk stand and a wing pin.
+
+If you share this enclosure or an adaptation of it, you must:
+
+  - give appropriate credit to jaycapy (BirDIY) and to the alpiste project,
+  - provide a link to the license and indicate if changes were made,
+  - distribute your contributions under the same license (CC BY-SA 4.0).
+
+The firmware and other code outside this directory are licensed separately
+under the MIT License; see the LICENSE file at the repository root.

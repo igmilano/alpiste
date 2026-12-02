@@ -1,0 +1,207 @@
+{
+ "exterior_mm": [
+  56.0,
+  42.0,
+  79.0
+ ],
+ "shaft_z_mm": 70.0,
+ "component_collisions": [],
+ "turn": [
+  {
+   "degrees": 0,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 4.7
+  },
+  {
+   "degrees": 10,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 4.5
+  },
+  {
+   "degrees": 20,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 5.8
+  },
+  {
+   "degrees": 30,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 8.8
+  },
+  {
+   "degrees": 40,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 13.3
+  },
+  {
+   "degrees": 50,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 19.2
+  },
+  {
+   "degrees": 60,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 25.9
+  },
+  {
+   "degrees": 70,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 32.3
+  },
+  {
+   "degrees": 80,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 39.9
+  },
+  {
+   "degrees": 90,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 48.4
+  },
+  {
+   "degrees": 100,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 57.6
+  },
+  {
+   "degrees": 110,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 65.3
+  },
+  {
+   "degrees": 120,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 65.3
+  },
+  {
+   "degrees": 130,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 65.3
+  },
+  {
+   "degrees": 140,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 65.3
+  },
+  {
+   "degrees": 150,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 65.3
+  },
+  {
+   "degrees": 160,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 65.3
+  },
+  {
+   "degrees": 170,
+   "collisions": [
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 65.3
+  },
+  {
+   "degrees": 180,
+   "collisions": [
+    [
+     "endstop_button",
+     "hub"
+    ],
+    [
+     "hub",
+     "motor_shaft"
+    ]
+   ],
+   "bird_min_height": 65.3
+  }
+ ],
+ "total_height_up_mm": 135.3,
+ "min_height_hanging_mm": 4.7
+}
