@@ -1,0 +1,600 @@
+{
+ "component_collisions": [],
+ "bird_cm3": 80.0,
+ "turn": [
+  {
+   "degrees": 0,
+   "collisions": []
+  },
+  {
+   "degrees": 10,
+   "collisions": []
+  },
+  {
+   "degrees": 20,
+   "collisions": []
+  },
+  {
+   "degrees": 30,
+   "collisions": []
+  },
+  {
+   "degrees": 40,
+   "collisions": []
+  },
+  {
+   "degrees": 50,
+   "collisions": []
+  },
+  {
+   "degrees": 60,
+   "collisions": []
+  },
+  {
+   "degrees": 70,
+   "collisions": []
+  },
+  {
+   "degrees": 80,
+   "collisions": []
+  },
+  {
+   "degrees": 90,
+   "collisions": []
+  },
+  {
+   "degrees": 100,
+   "collisions": []
+  },
+  {
+   "degrees": 110,
+   "collisions": []
+  },
+  {
+   "degrees": 120,
+   "collisions": []
+  },
+  {
+   "degrees": 130,
+   "collisions": []
+  },
+  {
+   "degrees": 140,
+   "collisions": []
+  },
+  {
+   "degrees": 150,
+   "collisions": []
+  },
+  {
+   "degrees": 160,
+   "collisions": []
+  },
+  {
+   "degrees": 170,
+   "collisions": []
+  },
+  {
+   "degrees": 180,
+   "collisions": []
+  }
+ ],
+ "stop": {
+  "181": [],
+  "184": [
+   [
+    "coupler",
+    "disc"
+   ]
+  ]
+ },
+ "wing_angle_degrees": -170.6,
+ "stand": {
+  "axis_height_mm": 186,
+  "bird_reach_below_axis_mm": 164.3,
+  "bird_base_clearance_mm": 15.7,
+  "base_mm": [
+   120.0,
+   112.0,
+   6.0
+  ],
+  "post_mm": {
+   "width": 50.0,
+   "thickness": 5.0,
+   "y": [
+    50.6,
+    55.6
+   ]
+  },
+  "total_height_mm": 162.6,
+  "printed_density_g_cm3": 0.74,
+  "mass_g": 510,
+  "stand_g": 95,
+  "feet_support_mm": {
+   "x": [
+    -52.0,
+    52.0
+   ],
+   "y": [
+    -24.0,
+    72.0
+   ]
+  },
+  "min_margin_mm": {
+   "left": 40.3,
+   "right": 52.4,
+   "front": 48.7,
+   "back": 47.3
+  },
+  "min_tip_degrees": {
+   "side": 14.6,
+   "front": 16.6,
+   "back": 16.1
+  },
+  "balance": [
+   {
+    "degrees": 0,
+    "cm_mm": [
+     -0.4,
+     24.7,
+     143.5
+    ],
+    "margin_mm": {
+     "left": 51.6,
+     "right": 52.4,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 19.8,
+     "front": 18.8,
+     "back": 18.2
+    }
+   },
+   {
+    "degrees": 10,
+    "cm_mm": [
+     -2.2,
+     24.7,
+     143.4
+    ],
+    "margin_mm": {
+     "left": 49.8,
+     "right": 54.2,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 19.2,
+     "front": 18.8,
+     "back": 18.2
+    }
+   },
+   {
+    "degrees": 20,
+    "cm_mm": [
+     -3.9,
+     24.7,
+     143.7
+    ],
+    "margin_mm": {
+     "left": 48.1,
+     "right": 55.9,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 18.5,
+     "front": 18.7,
+     "back": 18.2
+    }
+   },
+   {
+    "degrees": 30,
+    "cm_mm": [
+     -5.6,
+     24.7,
+     144.3
+    ],
+    "margin_mm": {
+     "left": 46.4,
+     "right": 57.6,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 17.8,
+     "front": 18.7,
+     "back": 18.1
+    }
+   },
+   {
+    "degrees": 40,
+    "cm_mm": [
+     -7.2,
+     24.7,
+     145.1
+    ],
+    "margin_mm": {
+     "left": 44.8,
+     "right": 59.2,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 17.2,
+     "front": 18.6,
+     "back": 18.0
+    }
+   },
+   {
+    "degrees": 50,
+    "cm_mm": [
+     -8.6,
+     24.7,
+     146.2
+    ],
+    "margin_mm": {
+     "left": 43.4,
+     "right": 60.6,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 16.5,
+     "front": 18.4,
+     "back": 17.9
+    }
+   },
+   {
+    "degrees": 60,
+    "cm_mm": [
+     -9.7,
+     24.7,
+     147.5
+    ],
+    "margin_mm": {
+     "left": 42.3,
+     "right": 61.7,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 16.0,
+     "front": 18.3,
+     "back": 17.8
+    }
+   },
+   {
+    "degrees": 70,
+    "cm_mm": [
+     -10.7,
+     24.7,
+     149.0
+    ],
+    "margin_mm": {
+     "left": 41.3,
+     "right": 62.7,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 15.5,
+     "front": 18.1,
+     "back": 17.6
+    }
+   },
+   {
+    "degrees": 80,
+    "cm_mm": [
+     -11.3,
+     24.7,
+     150.7
+    ],
+    "margin_mm": {
+     "left": 40.7,
+     "right": 63.3,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 15.1,
+     "front": 17.9,
+     "back": 17.4
+    }
+   },
+   {
+    "degrees": 90,
+    "cm_mm": [
+     -11.6,
+     24.7,
+     152.4
+    ],
+    "margin_mm": {
+     "left": 40.4,
+     "right": 63.6,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 14.8,
+     "front": 17.7,
+     "back": 17.2
+    }
+   },
+   {
+    "degrees": 100,
+    "cm_mm": [
+     -11.7,
+     24.7,
+     154.2
+    ],
+    "margin_mm": {
+     "left": 40.3,
+     "right": 63.7,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 14.6,
+     "front": 17.5,
+     "back": 17.0
+    }
+   },
+   {
+    "degrees": 110,
+    "cm_mm": [
+     -11.4,
+     24.7,
+     155.9
+    ],
+    "margin_mm": {
+     "left": 40.6,
+     "right": 63.4,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 14.6,
+     "front": 17.4,
+     "back": 16.9
+    }
+   },
+   {
+    "degrees": 120,
+    "cm_mm": [
+     -10.9,
+     24.7,
+     157.6
+    ],
+    "margin_mm": {
+     "left": 41.1,
+     "right": 62.9,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 14.6,
+     "front": 17.2,
+     "back": 16.7
+    }
+   },
+   {
+    "degrees": 130,
+    "cm_mm": [
+     -10.0,
+     24.7,
+     159.2
+    ],
+    "margin_mm": {
+     "left": 42.0,
+     "right": 62.0,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 14.8,
+     "front": 17.0,
+     "back": 16.5
+    }
+   },
+   {
+    "degrees": 140,
+    "cm_mm": [
+     -8.9,
+     24.7,
+     160.6
+    ],
+    "margin_mm": {
+     "left": 43.1,
+     "right": 60.9,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 15.0,
+     "front": 16.9,
+     "back": 16.4
+    }
+   },
+   {
+    "degrees": 150,
+    "cm_mm": [
+     -7.6,
+     24.7,
+     161.7
+    ],
+    "margin_mm": {
+     "left": 44.4,
+     "right": 59.6,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 15.4,
+     "front": 16.8,
+     "back": 16.3
+    }
+   },
+   {
+    "degrees": 160,
+    "cm_mm": [
+     -6.1,
+     24.7,
+     162.7
+    ],
+    "margin_mm": {
+     "left": 45.9,
+     "right": 58.1,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 15.8,
+     "front": 16.7,
+     "back": 16.2
+    }
+   },
+   {
+    "degrees": 170,
+    "cm_mm": [
+     -4.4,
+     24.7,
+     163.3
+    ],
+    "margin_mm": {
+     "left": 47.6,
+     "right": 56.4,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 16.2,
+     "front": 16.6,
+     "back": 16.1
+    }
+   },
+   {
+    "degrees": 180,
+    "cm_mm": [
+     -2.7,
+     24.7,
+     163.7
+    ],
+    "margin_mm": {
+     "left": 49.3,
+     "right": 54.7,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 16.8,
+     "front": 16.6,
+     "back": 16.1
+    }
+   },
+   {
+    "degrees": 183,
+    "cm_mm": [
+     -2.2,
+     24.7,
+     163.7
+    ],
+    "margin_mm": {
+     "left": 49.8,
+     "right": 54.2,
+     "front": 48.7,
+     "back": 47.3
+    },
+    "tip_degrees": {
+     "side": 16.9,
+     "front": 16.6,
+     "back": 16.1
+    }
+   }
+  ],
+  "static_collisions": [],
+  "turn_collisions": [],
+  "seated_collisions": [],
+  "drop_to_stop_mm": 0.4,
+  "blocked_usb_plugs": [],
+  "printing": {
+   "max_overhang_degrees": 45.0,
+   "bridges_mm2": 339
+  }
+ },
+ "stl": {
+  "disc": {
+   "mm": [
+    130.0,
+    130.0,
+    42.0
+   ],
+   "open_edges": 0
+  },
+  "wall_plate": {
+   "mm": [
+    51.2,
+    30.0,
+    3.6
+   ],
+   "open_edges": 0
+  },
+  "bird_body": {
+   "mm": [
+    81.0,
+    160.0,
+    10.0
+   ],
+   "open_edges": 0
+  },
+  "wing_front": {
+   "mm": [
+    48.4,
+    94.5,
+    8.0
+   ],
+   "open_edges": 0
+  },
+  "wing_back": {
+   "mm": [
+    48.4,
+    94.5,
+    8.0
+   ],
+   "open_edges": 0
+  },
+  "wing_pin": {
+   "mm": [
+    14.2,
+    14.2,
+    13.6
+   ],
+   "open_edges": 0
+  },
+  "coupler": {
+   "mm": [
+    18.3,
+    14.0,
+    50.0
+   ],
+   "open_edges": 0
+  },
+  "button_cap": {
+   "mm": [
+    6.4,
+    6.4,
+    4.1
+   ],
+   "open_edges": 0
+  },
+  "stand": {
+   "mm": [
+    120.0,
+    112.0,
+    162.6
+   ],
+   "open_edges": 0
+  }
+ }
+}
