@@ -4,8 +4,8 @@ A friendly little air quality monitor for your wall. A bird that stands up
 while the air is fresh and drops when the room needs opening a window.
 
 [![firmware](https://github.com/igmilano/alpiste/actions/workflows/firmware.yml/badge.svg)](https://github.com/igmilano/alpiste/actions/workflows/firmware.yml)
-[![Firmware: MIT](https://img.shields.io/badge/firmware-MIT-blue)](LICENSE)
-[![Case: CC BY-SA 4.0](https://img.shields.io/badge/case-CC_BY--SA_4.0-lightgrey)](case/LICENSE)
+[![Firmware: MIT](docs/img/badge_firmware_mit.svg)](LICENSE)
+[![Case: CC BY-SA 4.0](docs/img/badge_case_cc_by_sa.svg)](case/LICENSE)
 
 <p align="center">
   <img src="docs/img/alpiste_up_down.jpg" width="720" alt="Two renders of alpiste on a wall. Left: the bird sits upright on its disc, the air is fresh. Right: the bird hangs upside down below the disc, the air is stale.">
