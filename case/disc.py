@@ -5,10 +5,11 @@ The front plate is thinned from 15 to 7 mm (front at y=FRONT_Y); the inner cavit
 The rear cavity is an r50 cylinder from y=15 to y=50, trimmed at z=-20 and x=-45.8, open toward the wall.
 
     blender -b --python case/disc.py [-- --no-render] [--stl]
+    blender -b --python case/disc.py -- --photos [--photo=desk|wall|inside] [--draft]
 """
 import bpy, bmesh, json, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import scene
+import scene, photo
 from geo import link, box, cyl, bevel, boolean, collisions
 from mathutils import Matrix, Vector
 
@@ -161,7 +162,7 @@ def esp32c3():
     x1, y1, z0 = ESP['x1'], ESP['y1'], ESP['z0']
     x0 = x1 - 1.2
     return [
-        box('esp_pcb', (x0, y1 - 22.5, z0), (x1, y1, z0 + ESP['h']), 'pcb_blue'),
+        box('esp_pcb', (x0, y1 - 22.5, z0), (x1, y1, z0 + ESP['h']), 'pcb_black'),
         box('esp_usb', (x0 - 3.2, y1 - 7.5, z0 + 4.5), (x0, y1 + 1, z0 + 13.5), 'metal'),
         box('esp_chip', (x0 - 1, y1 - 14, z0 + 6), (x0, y1 - 9, z0 + 11), 'chip'),
         box('esp_buttons', (x0 - 1.6, y1 - 20, z0 + 1.5), (x0, y1 - 15, z0 + 16.5), 'chip'),
@@ -606,7 +607,231 @@ if '--stl' in sys.argv:
 print('component collisions:', report['component_collisions'])
 print('turn with collisions:', [s for s in sweep if s['collisions']])
 
-if '--no-render' not in sys.argv:
+# ---------- photos (render only: none of this goes into the check or the STLs) ----------
+
+def esp32c3_photo():
+    """Black Super Mini: USB-C toward the wall, chip, crystal, ceramic antenna, buttons and the two pin rows."""
+    x1, y1, z0, h = ESP['x1'], ESP['y1'], ESP['z0'], ESP['h']
+    x0, yf, zc = x1 - 1.2, y1 - 22.5, z0 + h / 2
+    o = [photo.part('esp_photo_pcb', (x0, yf, z0), (x1, y1, z0 + h), photo.pcb('black_mask', (0.015, 0.015, 0.017)), 0.25)]
+    o += photo.usb_c('esp_photo_usb', (x0 - 1.6, y1 + 1, zc), 'y', 1, 'z')
+    o += [photo.part('esp_photo_chip', (x0 - 0.9, y1 - 14, zc - 2.5), (x0, y1 - 9, zc + 2.5), 'chip', 0.1),
+          photo.part('esp_photo_crystal', (x0 - 0.8, yf + 3.5, zc - 1.6), (x0, yf + 6, zc + 1.6), 'sheet_metal', 0.15),
+          photo.part('esp_photo_antenna', (x0 - 1.1, yf + 0.5, zc - 4), (x0, yf + 2.1, zc + 4), 'ceramic', 0.15),
+          photo.part('esp_photo_ldo', (x0 - 1.0, yf + 15, z0 + 3.5), (x0, yf + 17.8, z0 + 5.1), 'chip', 0.1),
+          photo.part('esp_photo_led', (x0 - 0.5, yf + 15.5, z0 + 13), (x0, yf + 16.3, z0 + 14.6), 'led_red')]
+    for i, z in enumerate((z0 + 4.3, z0 + h - 4.3)):
+        o += [photo.part(f'esp_photo_button{i}', (x0 - 1.4, yf + 3, z - 1.7), (x0, yf + 6.4, z + 1.7), 'sheet_metal', 0.1),
+              photo.rod(f'esp_photo_button_key{i}', (x0 - 1.6, yf + 4.7, z), 0.8, 0.6, 'x', 'black_plastic', 16)]
+    yc = y1 - 11.25
+    for row, z in enumerate((zc - 7.62, zc + 7.62)):
+        for i in range(8):
+            y = yc + (i - 3.5) * 2.54
+            o += [photo.rod(f'esp_photo_pad{row}_{i}', (x0 + 0.6, y, z), 0.8, 1.3, 'x', 'gold', 16),
+                  photo.rod(f'esp_photo_hole{row}_{i}', (x0 + 0.6, y, z), 0.45, 1.34, 'x', 'black_plastic', 12)]
+    return o
+
+
+def tp4056_photo():
+    """Blue charger: USB-C at the rim, TP4056 in SOP-8, DW01 + 8205A protection, LEDs and the B+/B- pads toward the battery."""
+    x0, x1, y0, y1, z0 = TP['x0'], TP['x1'], TP['y0'], TP['y1'], TP['z0']
+    z, yc = z0 + 1.6, (TP['y0'] + TP['y1']) / 2
+    o = [photo.part('tp_photo_pcb', (x0, y0, z0), (x1, y1, z), photo.pcb('blue_mask', (0.02, 0.10, 0.42)), 0.25)]
+    o += photo.usb_c('tp_photo_usb', (x1, yc, z + 1.6), 'x', 1, 'y')
+    o += [photo.part('tp_photo_chip', (x0 + 9, yc - 1.95, z), (x0 + 13.9, yc + 1.95, z + 1.5), 'chip', 0.1),
+          photo.part('tp_photo_dw01', (x0 + 3.2, yc + 2.4, z), (x0 + 6.1, yc + 4.0, z + 1.1), 'chip', 0.1),
+          photo.part('tp_photo_8205', (x0 + 3, yc - 4.6, z), (x0 + 6.2, yc - 1.6, z + 1.0), 'chip', 0.1),
+          photo.part('tp_photo_led_red', (x1 - 12, yc - 6.8, z), (x1 - 10, yc - 5.6, z + 0.8), 'led_red'),
+          photo.part('tp_photo_led_blue', (x1 - 12, yc + 5.6, z), (x1 - 10, yc + 6.8, z + 0.8), 'led_blue'),
+          photo.part('tp_photo_r1', (x0 + 15.5, yc - 4.8, z), (x0 + 17.1, yc - 4.0, z + 0.5), 'chip'),
+          photo.part('tp_photo_r2', (x0 + 15.5, yc + 4.0, z), (x0 + 17.1, yc + 4.8, z + 0.5), 'chip'),
+          photo.part('tp_photo_c1', (x0 + 7.2, yc + 5.2, z), (x0 + 8.8, yc + 6.0, z + 0.8), 'smd_brown')]
+    for k in range(4):
+        x = x0 + 9.55 + k * 1.27
+        o += [photo.part(f'tp_photo_lead{k}{s}', (x - 0.21, a, z), (x + 0.21, b, z + 0.6), 'solder')
+              for s, (a, b) in enumerate(((yc - 3.0, yc - 1.95), (yc + 1.95, yc + 3.0)))]
+    for k, y in enumerate((y0 + 2.0, yc - 2.3, yc + 2.3, y1 - 2.0)):
+        o.append(photo.part(f'tp_photo_pad{k}', (x0, y - 1.1, z), (x0 + 2.4, y + 1.1, z + 0.05), 'gold'))
+    return o
+
+
+def battery_photo():
+    """Silver LiPo pouch, the kapton tape over the protection board and the wires to the TP4056."""
+    pouch = photo.noise_bump(photo.principled('lipo_pouch', (0.80, 0.80, 0.82), 0.22, 1.0), 0.15, 0.25, 6)
+    photo.paint(bpy.data.objects['battery'], pouch)
+    b = bpy.data.objects['battery']
+    lo = Vector([min((b.matrix_world @ v.co)[i] for v in b.data.vertices) for i in range(3)])
+    hi = Vector([max((b.matrix_world @ v.co)[i] for v in b.data.vertices) for i in range(3)])
+    o = [photo.part('battery_photo_kapton', (hi.x - 6.5, lo.y - 0.25, lo.z - 0.25), (hi.x + 0.25, hi.y + 0.25, hi.z + 0.25), 'kapton', 1.2)]
+    z, yc = TP['z0'] + 1.6, (TP['y0'] + TP['y1']) / 2
+    for name, y, color in (('battery_photo_plus', yc + 2.3, (0.75, 0.04, 0.03)), ('battery_photo_minus', yc - 2.3, (0.02, 0.02, 0.02))):
+        o.append(photo.wire(name, [(hi.x - 1, y + 9, hi.z - 2.5), (hi.x + 4, y + 7, hi.z - 1), (TP['x0'] - 5, y + 1, z + 2.5),
+                                   (TP['x0'] + 1.2, y, z + 0.5)], 0.6, color))
+        o.append(photo.ball(name + '_solder', (TP['x0'] + 1.2, y, z + 0.2), 0.9, 'solder'))
+    return o
+
+
+def uln2003_photo():
+    """Green board: ULN2003 in DIP-16, white XH socket with the motor plug, four red LEDs and the pin header."""
+    x = CAV_XMIN + GAP
+    p = x + 1.6
+    o = [photo.part('uln_photo_pcb', (x, 17, -17.5), (p, 48, 17.5), photo.pcb('green_mask', (0.02, 0.22, 0.09)), 0.3),
+         photo.part('uln_photo_chip', (p + 0.8, 33.3, -9.6), (p + 4.0, 39.7, 9.6), 'chip', 0.15),
+         photo.rod('uln_photo_mark', (p + 4.0, 34.4, -8.2), 0.5, 0.1, 'x', 'black_plastic', 16)]
+    for i in range(8):
+        z = (i - 3.5) * 2.54
+        o += [photo.part(f'uln_photo_lead{i}{s}', (p, a, z - 0.25), (p + 2.4, b, z + 0.25), 'solder')
+              for s, (a, b) in enumerate(((32.6, 33.4), (39.6, 40.4)))]
+    sock = photo.paint(box('uln_photo_socket', (p, 18.5, -6.2), (p + 6.8, 24.5, 6.2)), photo.mat('nylon'))
+    boolean(sock, [box('uln_photo_mouth', (p + 1.6, 19.1, -5.6), (p + 8, 23.9, 5.6))])
+    o += [sock, photo.part('uln_photo_plug', (p + 1.7, 19.2, -5.5), (p + 11, 23.8, 5.5), 'nylon', 0.3)]
+    for k, y in enumerate((28, 32, 36, 40)):
+        o += [photo.rod(f'uln_photo_led{k}', (p + 2.2, y, 12.5), 1.5, 4.4, 'x', 'led_red'),
+              photo.rod(f'uln_photo_led_base{k}', (p + 0.5, y, 12.5), 1.75, 1.0, 'x', 'led_red'),
+              photo.ball(f'uln_photo_led_tip{k}', (p + 4.4, y, 12.5), 1.5, 'led_red'),
+              photo.part(f'uln_photo_r{k}', (p, y - 0.4, 6.8), (p + 0.5, y + 0.4, 8.4), 'chip')]
+    o.append(photo.part('uln_photo_spacer', (p, 29.7, -16.52), (p + 2.5, 44.96, -13.98), 'black_plastic', 0.15))
+    for k in range(6):
+        y = 30.98 + k * 2.54
+        o.append(photo.part(f'uln_photo_pin{k}', (p, y - 0.32, -15.57), (x + 11, y + 0.32, -14.93), 'gold'))
+    for k, (y, z) in enumerate(((19.4, 15.3), (45.6, 15.3), (19.4, -15.3))):
+        o += [photo.rod(f'uln_photo_hole{k}', (p - 0.75, y, z), 1.7, 1.7, 'x', 'solder', 24),
+              photo.rod(f'uln_photo_hole_bottom{k}', (p - 0.75, y, z), 1.1, 1.75, 'x', 'black_plastic', 24)]
+    return o
+
+
+def motor_photo():
+    """Steel can of the 28BYJ-48, blue cap and the five-wire cable to the ULN2003 plug."""
+    f = MOTOR_FACE
+    steel = photo.principled('steel', (0.72, 0.72, 0.74), 0.3, 1.0)
+    for n in ('motor_body', 'motor_ears', 'motor_ear_left', 'motor_ear_right', 'motor_hub', 'motor_shaft'):
+        photo.paint(bpy.data.objects[n], steel)
+    for n in ('motor_wire_cover', 'motor_wires'):
+        bpy.data.objects[n].hide_render = True
+    o = [photo.part('motor_photo_cap', (-7.3, f + 2, MOTOR_C + 9), (7.3, f + 18.6, MOTOR_C + 17), 'motor_cap_blue', 0.6),
+         photo.part('motor_photo_outlet', (-5.5, f + 8, MOTOR_C + 16.5), (5.5, f + 14, MOTOR_C + 19.5), 'motor_cap_blue', 0.5),
+         photo.rod('motor_photo_emboss', (0, f + 19.15, MOTOR_C), 10.5, 0.3, 'y', steel, 64)]
+    turn = motor_turn()
+    for ob in o:
+        ob.matrix_world = turn @ ob.matrix_world
+    path = [turn @ Vector((0, f + 11, MOTOR_C + 19)), turn @ Vector((0, f + 11, MOTOR_C + 24)),
+            Vector((-25, 37, 19)), Vector((-27, 29, 9)), Vector((-27, 22.5, 1.5)), Vector((-32.5, 21.5, 0))]
+    colors = [(0.04, 0.12, 0.75), (0.95, 0.45, 0.6), (0.95, 0.78, 0.05), (0.95, 0.35, 0.03), (0.75, 0.03, 0.03)]
+    return o + photo.harness('motor_photo_wire', path, colors, turn.to_3x3() @ Vector((1, 0, 0)), Vector((0, 0, 1.3)), 1.9)
+
+
+def scd41_photo():
+    """SCD41 module: sheet metal sensor toward the bay and, on the cavity side, the pin header with its wires to the ESP32."""
+    y = BAY_Y1 + GAP
+    zp = BAY_Z0 + 21.25
+    o = [photo.part('scd41_photo_pcb', (-9, y, BAY_Z0 - 1), (9, y + 1.6, BAY_Z0 + 24), photo.pcb('black_mask', (0.015, 0.015, 0.017)), 0.3),
+         photo.part('scd41_photo_sensor', (-5, y - 6.5, BAY_Z0 + 6.5), (5, y, BAY_Z0 + 16.5), 'sheet_metal', 0.4),
+         photo.rod('scd41_photo_window', (0, y - 6.5, BAY_Z0 + 11.5), 1.2, 0.2, 'y', 'black_plastic'),
+         photo.part('scd41_photo_spacer', (-5.1, y + 1.6, zp - 1.27), (5.1, y + 4.1, zp + 1.27), 'black_plastic', 0.15),
+         photo.part('scd41_photo_regulator', (-6.5, y + 1.6, BAY_Z0 + 9), (-3.5, y + 2.7, BAY_Z0 + 10.6), 'chip', 0.1),
+         photo.part('scd41_photo_c1', (2.5, y + 1.6, BAY_Z0 + 9.2), (4.1, y + 2.4, BAY_Z0 + 10.0), 'smd_brown'),
+         photo.part('scd41_photo_c2', (2.5, y + 1.6, BAY_Z0 + 11.2), (4.1, y + 2.4, BAY_Z0 + 12.0), 'smd_brown')]
+    for k in range(4):
+        xp = (k - 1.5) * 2.54
+        o.append(photo.part(f'scd41_photo_pin{k}', (xp - 0.32, y - 1.5, zp - 0.32), (xp + 0.32, y + 9.6, zp + 0.32), 'gold'))
+    for k, xh in enumerate((-6.3, 6.3)):
+        o += [photo.rod(f'scd41_photo_hole{k}', (xh, y + 0.8, BAY_Z0 + 2.5), 1.6, 1.7, 'y', 'solder', 24),
+              photo.rod(f'scd41_photo_hole_bottom{k}', (xh, y + 0.8, BAY_Z0 + 2.5), 1.0, 1.75, 'y', 'black_plastic', 24)]
+    # Soldered to the top row of the ESP32, on the component side.
+    ye, ze = ESP['y1'] - 11.25, ESP['z0'] + ESP['h'] / 2 + 7.62
+    path = [(0, y + 9.2, zp), (0, y + 12, zp), (12, 44, zp - 3), (21, ye + 2.6, ze + 2), (ESP['x1'] - 1.5, ye + 2.6, ze)]
+    colors = [(0.75, 0.04, 0.03), (0.02, 0.02, 0.02), (0.05, 0.25, 0.8), (0.95, 0.78, 0.05)]
+    return o + photo.harness('scd41_photo_wire', path, colors, Vector((1, 0, 0)), Vector((0, 1, 0)), 2.54, 0.5)
+
+
+def photo_electronics():
+    """Replaces the check boxes with the detailed electronics, in the same positions."""
+    for o in comps:
+        if o.name.startswith(('esp', 'tp', 'uln', 'scd41')):
+            o.hide_render = True
+    return esp32c3_photo() + tp4056_photo() + battery_photo() + uln2003_photo() + motor_photo() + scd41_photo()
+
+
+def center(o):
+    return sum((o.matrix_world @ Vector(c) for c in o.bound_box), Vector()) / 8
+
+
+def desk_photo(path):
+    """The stand on an oak desk against the wall, bird up, with books, a mug and a pot out of focus."""
+    for o in static + [stand]:
+        o.location.z += AXIS_H
+    for o in mount:
+        o.hide_render = True
+    place(moving, hanging, 180, AXIS_H)
+    made = photo.desk(STAND_BACK + 240, (60, STAND_BACK + 240, 250))
+    made += photo.book('book1', 235, 160, 30, (0.16, 0.24, 0.34), Matrix.Translation((-400, 70, 0)) @ Matrix.Rotation(math.radians(-8), 4, 'Z'))
+    made += photo.book('book2', 205, 140, 22, (0.55, 0.42, 0.30), Matrix.Translation((-385, 90, 30)) @ Matrix.Rotation(math.radians(5), 4, 'Z'))
+    made += photo.mug((-300, 140, 52), (0.50, 0.58, 0.48), 215)
+    made += photo.plant((175, 185, 0))
+    bird_c = center(bpy.data.objects['bird_body'])
+    photo.camera(cam, (300, -1150, 260), (-30, 0, AXIS_H + 5), 85, bird_c, 2.0)
+    photo.shoot(path)
+    for o in made:
+        bpy.data.objects.remove(o)
+    for o in static + [stand]:
+        o.location.z -= AXIS_H
+    for o in mount:
+        o.hide_render = False
+
+
+def wall_photo(path):
+    """Hanging on the wall of a quiet room with the bird down (stale air); the plate is hidden by the disc."""
+    stand.hide_render = True
+    place(moving, hanging, 0)
+    made = photo.room(BACK_Y, (40, BACK_Y, 140))
+    made += [photo.shelf((-380, BACK_Y - 160, -195), (-100, BACK_Y, -176))]
+    made += photo.plant((-165, -30, -176))
+    made += photo.book('shelf_book', 140, 105, 22, (0.55, 0.42, 0.30), Matrix.Translation((-385, -80, -176)) @ Matrix.Rotation(math.radians(4), 4, 'Z'))
+    made += photo.framed_print((235, 70), 190, 250, BACK_Y)
+    bird_c = center(bpy.data.objects['bird_body'])
+    photo.camera(cam, (260, -1150, 10), (-20, 0, -25), 85, bird_c, 2.0)
+    photo.shoot(path)
+    for o in made:
+        bpy.data.objects.remove(o)
+    stand.hide_render = False
+
+
+def inside_photo(path, loc, target, lens):
+    """Open back in a studio, without the bird or the plate: the electronics as they sit in the model and the dovetail channel below."""
+    hidden = moving + [stand] + mount
+    for o in hidden:
+        o.hide_render = True
+    view = Vector(loc) - Vector(target)
+    made = photo.studio(target, view, 500)
+    made += [photo.area('softbox', Vector(target) + Vector((-300, 380, 360)), target, 8e5, 350),
+             photo.area('front', Vector(loc) + Vector((40, 40, 140)), target, 4e5, 300),
+             photo.area('edge', Vector(target) + Vector((330, -150, 260)), target, 4e5, 200, (1.0, 0.93, 0.85)),
+             photo.area('halo', Vector(target) - view.normalized() * 200, Vector(target) - view.normalized() * 500, 2.5e5, 250, (1.0, 0.95, 0.88))]
+    photo.camera(cam, loc, target, lens, (0, 40, 0), 8)
+    photo.shoot(path)
+    for o in made:
+        bpy.data.objects.remove(o)
+    for o in hidden:
+        o.hide_render = False
+
+
+if '--photos' in sys.argv:
+    R = os.path.join(OUT, 'render')
+    draft = '--draft' in sys.argv
+    size = (800, 800) if draft else (1600, 1600)
+    only = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--photo=')]
+    photo.clear_stage()
+    photo.render_setup(size, 48 if draft else 512)
+    static = comps + [body] + photo_electronics()
+    if not only or 'desk' in only:
+        desk_photo(os.path.join(R, 'photo_desk.png'))
+    if not only or 'wall' in only:
+        wall_photo(os.path.join(R, 'photo_wall.png'))
+    # Layer lines only read up close; on the desk they would cause moire.
+    photo.layer_lines(bpy.data.materials['white'], 'y')
+    if not only or 'inside' in only:
+        inside_photo(os.path.join(R, 'photo_inside.png'), (100, 262, 78), (0, 30, -4), 55)
+elif '--no-render' not in sys.argv:
     R = os.path.join(OUT, 'render')
     static = comps + [body]
 
