@@ -31,8 +31,8 @@ Every 5 minutes an ESP32-C3 wakes up, reads CO2 from an SCD41 and goes back
 to sleep. Over 1000 ppm, a small stepper turns the bird upside down; once
 the air is fresh again, it turns it back up.
 
-Between readings everything sleeps, so a 2000 mAh LiPo lasts about 1.5
-months, or about 4 with the board's power LED removed. Recharge over USB.
+Between readings everything sleeps, so a 2000 mAh LiPo lasts about 4
+months. Recharge over USB.
 
 If the sensor fails, the bird stays up and the onboard LED blinks a code on
 every wake:
@@ -87,8 +87,11 @@ off. Why each pin: [docs/firmware.md](docs/firmware.md#pins).
    the bird (body, two wings, wing pin), the motor coupler and the button
    cap, plus either the wall plate (`wall_plate.stl`) or the desk stand
    (`stand.stl`).
-2. **Wire** it as in the diagram above.
-3. **Flash** with [PlatformIO](https://platformio.org/):
+2. **Remove the power LED** of the Super Mini (desolder the LED or its
+   resistor). It is always on and would cut battery life to about 1.5
+   months.
+3. **Wire** it as in the diagram above.
+4. **Flash** with [PlatformIO](https://platformio.org/):
 
    ```sh
    cd firmware
@@ -98,8 +101,7 @@ off. Why each pin: [docs/firmware.md](docs/firmware.md#pins).
 
 On first assembly, flash `esp32c3_dev` and follow the
 [tuning steps](docs/firmware.md#first-assembly). Every setting is listed in
-[docs/settings.md](docs/settings.md), next steps in
-[docs/roadmap.md](docs/roadmap.md).
+[docs/settings.md](docs/settings.md).
 
 ## License
 
