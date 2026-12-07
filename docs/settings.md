@@ -39,7 +39,7 @@ build_flags =
 | `CO2_DROP_AT_PPM` | 1000 | Drop at or above this level |
 | `CO2_RISE_AT_PPM` | 800 | Rise at or below this level |
 | `READING_INTERVAL_MINUTES` | 5 | Time between readings |
-| `HOME_BACKOFF_STEPS` | 17 | Steps to back off from the stop after homing |
+| `HOME_BACKOFF_STEPS` | 160 | Steps to back off from the stop after homing |
 | `TRAVEL_STEPS` | 1019 | Steps from one end of the travel to the other (180 degrees) |
 | `UP_AT_HOME_END` | 1 | 1 if the bird points up when it rests by the stop |
 | `AWAY_FROM_STOP_IS_FORWARD` | 0 | Flip if homing turns away from the stop |

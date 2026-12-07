@@ -61,7 +61,7 @@
 #define TRAVEL_STEPS 1019
 #endif
 #ifndef HOME_BACKOFF_STEPS
-#define HOME_BACKOFF_STEPS 17
+#define HOME_BACKOFF_STEPS 160
 #endif
 
 // 1 if the bird points up when it rests next to the stop, 0 if it hangs down there.
