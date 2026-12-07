@@ -6,9 +6,9 @@ small, but reports are still welcome.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Contact the maintainer privately at
-`<security-contact>` with a description of the problem and steps to
-reproduce it. You can expect an acknowledgement within a few days.
+Please do not open a public issue. Report it privately through
+[GitHub's vulnerability reporting](https://github.com/igmilano/alpiste/security/advisories/new)
+with a description of the problem and steps to reproduce it. You can expect an acknowledgement within a few days.
 
 ## Supported versions
 

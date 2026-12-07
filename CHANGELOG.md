@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-07
+
 ### Added
 
 - Firmware for the ESP32-C3 Super Mini: SCD41 single-shot readings, CO2
@@ -30,4 +32,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `docs/settings.md`, the roadmap to `docs/roadmap.md`, pin notes and the
   project layout to `docs/firmware.md`.
 
-[Unreleased]: <repo-url>/commits/main
+[Unreleased]: https://github.com/igmilano/alpiste/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/igmilano/alpiste/releases/tag/v0.1.0
