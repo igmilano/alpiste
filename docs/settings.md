@@ -37,7 +37,7 @@ build_flags =
 | Setting | Default | Meaning |
 | --- | --- | --- |
 | `CO2_DROP_AT_PPM` | 1000 | Drop at or above this level |
-| `CO2_RISE_AT_PPM` | 800 | Rise at or below this level |
+| `CO2_RISE_AT_PPM` | 950 | Rise at or below this level |
 | `READING_INTERVAL_MINUTES` | 5 | Time between readings |
 | `HOME_BACKOFF_STEPS` | 160 | Steps to back off from the stop after homing |
 | `TRAVEL_STEPS` | 1019 | Steps from one end of the travel to the other (180 degrees) |
