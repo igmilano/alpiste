@@ -31,8 +31,8 @@ Every 5 minutes an ESP32-C3 wakes up, reads CO2 from an SCD41 and goes back
 to sleep. Over 1000 ppm, a small stepper turns the bird upside down; once
 the air is fresh again, it turns it back up.
 
-A 2000 mAh LiPo lasts about 1.5 months, or about 4 with the board's power
-LED removed. Recharge over USB.
+Between readings everything sleeps, so a 2000 mAh LiPo lasts about 1.5
+months, or about 4 with the board's power LED removed. Recharge over USB.
 
 If the sensor fails, the bird stays up and the onboard LED blinks a code on
 every wake:
