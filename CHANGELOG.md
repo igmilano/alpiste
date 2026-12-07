@@ -21,5 +21,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI workflow that builds the firmware and runs the tests.
 - Enclosure adapted from BirDIY by jaycapy, released under CC BY-SA 4.0.
   The base meshes the case scripts start from ship in `case/meshes/`.
+- Illustrated wiring diagram in `docs/img/wiring.svg`.
+- Renders of the wall and desk versions in the README.
+
+### Changed
+
+- Shorter README. Settings and build environments moved to
+  `docs/settings.md`, the roadmap to `docs/roadmap.md`, pin notes and the
+  project layout to `docs/firmware.md`.
 
 [Unreleased]: <repo-url>/commits/main

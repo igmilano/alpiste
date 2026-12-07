@@ -11,5 +11,5 @@
 ## Checklist
 
 - [ ] Hardware-independent logic lives in `lib/alpiste_core` and has tests
-- [ ] New settings are in `include/config.h` and documented in the README
+- [ ] New settings are in `include/config.h` and documented in `docs/settings.md`
 - [ ] `CHANGELOG.md` has an entry under `Unreleased`

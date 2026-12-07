@@ -25,6 +25,21 @@ and the interfaces in `ports.h` (`StepperCoils`, `Clock`, `Co2Sensor`,
 compiles it on the host and runs the Unity suites in `test/` against fakes,
 including a fake motor that models the printed stop and skipped steps.
 
+## Pins
+
+All pins are defined in [`firmware/include/config.h`](../firmware/include/config.h).
+The strapping pins (GPIO2, GPIO8, GPIO9) and the USB pins (GPIO18, GPIO19)
+are left free of external hardware. The full wiring is drawn in
+[`img/wiring.svg`](img/wiring.svg).
+
+| ESP32-C3 pin | Connects to | Why this pin |
+| --- | --- | --- |
+| GPIO5, GPIO6, GPIO7, GPIO10 | ULN2003 IN1 to IN4 | Plain GPIOs |
+| GPIO20 | SCD41 SDA | Any pin works for I2C; these two are otherwise unused |
+| GPIO21 | SCD41 SCL | The ROM boot log toggles this pin, which a motor input would turn into a twitch on every wake, while I2C ignores it |
+| GPIO3 | Push button to GND | Internal pull-up. Only GPIO0 to GPIO5 can wake the chip from deep sleep |
+| GPIO8 | Onboard LED | Already on the board, active low |
+
 ## Wake cycle
 
 The board spends almost all of its time in deep sleep. Each wake runs one
@@ -101,3 +116,19 @@ next move from that same phase means the first step neither jumps nor slips.
   takes 5 s, during which the ESP32-C3 waits awake.
 - Many Super Mini boards have an always-on power LED. Removing it extends
   battery life noticeably.
+
+## Project layout
+
+```
+alpiste/
+├── firmware/            PlatformIO project
+│   ├── include/         config.h: pin map and settings
+│   ├── lib/alpiste_core Hardware-independent logic, unit-tested on the host
+│   ├── src/             Entry point, sleep handling, hardware adapters
+│   └── test/            Unity test suites for the native environment
+├── case/                Blender scripts that model the enclosure, and their outputs
+│   └── meshes/          Base meshes the scripts start from, adapted from BirDIY
+├── tools/               Helper scripts for the case
+├── docs/                Firmware notes, settings, wiring and images
+└── .github/             CI workflow and issue templates
+```

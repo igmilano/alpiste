@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">alpiste wiring</title>
+  <desc id="desc">LiPo cell into a TP4056 charger. TP4056 OUT+ goes through a slide switch to the ESP32-C3 Super Mini 5V pin and the ULN2003 + pin; OUT- is the common ground. GPIO5, 6, 7 and 10 drive ULN2003 IN1 to IN4, which runs the 28BYJ-48 stepper. 3V3, GND, GPIO20 (SDA) and GPIO21 (SCL) go to the SCD41 CO₂ sensor. GPIO3 goes through a push button to GND. The onboard LED on GPIO8 shows error codes.</desc>
+
+  <!--
+    Hand-drawn wiring diagram for alpiste. Plain SVG, edit the coordinates directly.
+
+    ESP32-C3 Super Mini header order, seen from the component side with
+    USB-C at the top (matches the common silkscreen):
+      left : 5V, GND, 3V3, GPIO4, GPIO3, GPIO2, GPIO1, GPIO0
+      right: GPIO5, GPIO6, GPIO7, GPIO8, GPIO9, GPIO10, GPIO20, GPIO21
+    Some clones differ; trust the silkscreen on your board.
+
+    Wire colors: red +V, dark grey GND, orange 3V3, teal / violet / pink /
+    brown IN1..IN4, blue SDA, yellow SCL, white button.
+  -->
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #34322D; }
+      .t-title { font-size: 22px; font-weight: 700; }
+      .t-sub { font-size: 14px; fill: #7D776B; }
+      .t-name { font-size: 15px; font-weight: 700; }
+      .t-note { font-size: 13.5px; fill: #7D776B; }
+      .t-pin { font-size: 13px; font-weight: 600; fill: #F6F2E8; }
+      .t-pin-off { font-size: 13px; fill: #8B8F99; }
+      .t-silk { font-size: 13px; font-weight: 700; fill: #F6F2E8; letter-spacing: 0.5px; }
+      .t-dark { font-size: 13px; font-weight: 700; fill: #3A3833; }
+      .t-leg { font-size: 13.5px; }
+      .t-bus { font-size: 13px; font-weight: 700; }
+      path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .w-gap { stroke: #FBF8F1; stroke-width: 12; }
+      .pad { fill: #D9B45A; stroke: #A9883A; stroke-width: 1.5; }
+      .hole { fill: #4A463E; }
+    </style>
+  </defs>
+
+  <!-- card -->
+  <rect x="8" y="8" width="1264" height="784" rx="28" fill="#FBF8F1" stroke="#E8E0CF" stroke-width="2"/>
+
+  <!-- title with a little alpiste bird -->
+  <g transform="translate(46 44)">
+    <path d="M2 22 Q-6 30 -2 34 Q8 32 12 26 Z" fill="#E8892B" stroke="none"/>
+    <ellipse cx="18" cy="20" rx="15" ry="11" fill="#F2C230"/>
+    <circle cx="30" cy="10" r="8" fill="#F2C230"/>
+    <path d="M37 8 L45 11 L37 14 Z" fill="#E8892B" stroke="none"/>
+    <circle cx="32" cy="8.5" r="1.8" fill="#34322D"/>
+    <path d="M12 19 Q18 26 25 20" stroke="#E8892B" stroke-width="2.5"/>
+  </g>
+  <text class="t-title" x="100" y="68">alpiste wiring</text>
+  <text class="t-sub" x="270" y="68">ESP32-C3 Super Mini, SCD41 CO₂ sensor, 28BYJ-48 stepper</text>
+
+  <!-- ============================================ modules -->
+
+  <!-- LiPo 103450 pouch cell -->
+  <g transform="translate(40 450)">
+    <rect x="0" y="0" width="210" height="140" rx="12" fill="#C9CED6" stroke="#9AA1AA" stroke-width="2"/>
+    <rect x="0" y="0" width="210" height="22" rx="10" fill="#B3B9C2"/>
+    <rect x="6" y="26" width="198" height="108" rx="8" fill="#D6DAE0"/>
+    <rect x="22" y="40" width="166" height="80" rx="8" fill="#F2C230"/>
+    <text class="t-dark" x="105" y="68" text-anchor="middle" style="font-size:15px">LiPo 103450</text>
+    <text class="t-dark" x="105" y="88" text-anchor="middle" style="font-weight:500">3.7 V, about 2000 mAh</text>
+    <text class="t-dark" x="105" y="108" text-anchor="middle" style="font-weight:500">red +, black -</text>
+    <rect x="64" y="-6" width="12" height="12" rx="2" fill="#E2E5EA" stroke="#9AA1AA"/>
+    <rect x="104" y="-6" width="12" height="12" rx="2" fill="#E2E5EA" stroke="#9AA1AA"/>
+  </g>
+
+  <!-- TP4056 USB-C charger with battery protection -->
+  <g transform="translate(40 250)">
+    <rect x="0" y="0" width="210" height="110" rx="9" fill="#2D6CB5" stroke="#1E4E86" stroke-width="2"/>
+    <rect x="-14" y="30" width="36" height="50" rx="12" fill="#C6CBD2" stroke="#8E949C" stroke-width="2"/>
+    <rect x="-9" y="43" width="10" height="24" rx="5" fill="#4A4E55"/>
+    <rect x="36" y="16" width="40" height="28" rx="2" fill="#26272B"/>
+    <rect x="40" y="11" width="4" height="5" fill="#C9CED6"/><rect x="40" y="44" width="4" height="5" fill="#C9CED6"/>
+    <rect x="49" y="11" width="4" height="5" fill="#C9CED6"/><rect x="49" y="44" width="4" height="5" fill="#C9CED6"/>
+    <rect x="58" y="11" width="4" height="5" fill="#C9CED6"/><rect x="58" y="44" width="4" height="5" fill="#C9CED6"/>
+    <rect x="67" y="11" width="4" height="5" fill="#C9CED6"/><rect x="67" y="44" width="4" height="5" fill="#C9CED6"/>
+    <rect x="92" y="12" width="22" height="15" rx="2" fill="#26272B"/>
+    <rect x="92" y="34" width="30" height="16" rx="2" fill="#26272B"/>
+    <rect x="134" y="14" width="10" height="7" rx="1.5" fill="#FF6B5E"/><rect x="134" y="28" width="10" height="7" rx="1.5" fill="#6FB6FF"/>
+    <text class="t-silk" x="36" y="68">TP4056</text>
+    <text class="t-pin" x="70" y="86" text-anchor="middle">B+</text>
+    <text class="t-pin" x="110" y="86" text-anchor="middle">B-</text>
+    <text class="t-pin" x="184" y="28.5" text-anchor="end">OUT+</text>
+    <text class="t-pin" x="184" y="90.5" text-anchor="end">OUT-</text>
+  </g>
+    <circle class="pad" cx="110" cy="348" r="6.5"/><circle class="hole" cx="110" cy="348" r="2.6"/>
+    <circle class="pad" cx="150" cy="348" r="6.5"/><circle class="hole" cx="150" cy="348" r="2.6"/>
+    <circle class="pad" cx="236" cy="274" r="6.5"/><circle class="hole" cx="236" cy="274" r="2.6"/>
+    <circle class="pad" cx="236" cy="336" r="6.5"/><circle class="hole" cx="236" cy="336" r="2.6"/>
+  <text class="t-name" x="176" y="392">TP4056 charger</text>
+  <text class="t-note" x="176" y="410">USB-C, protected</text>
+
+  <!-- SS12D00 slide switch, seen from the side -->
+  <g transform="translate(300 158)">
+    <rect x="30" y="-8" width="18" height="16" rx="3" fill="#3B3C42"/>
+    <rect x="-4" y="6" width="88" height="10" rx="3" fill="#B9BFC7" stroke="#8E949C"/>
+    <rect x="2" y="14" width="76" height="26" rx="4" fill="#2C2D31"/>
+    <rect x="15.5" y="40" width="5" height="18" rx="2" fill="#B9BFC7" stroke="#8E949C" stroke-width="1"/>
+    <rect x="37.5" y="40" width="5" height="18" rx="2" fill="#B9BFC7" stroke="#8E949C" stroke-width="1"/>
+    <rect x="59.5" y="40" width="5" height="18" rx="2" fill="#B9BFC7" stroke="#8E949C" stroke-width="1"/>
+  </g>
+  <text class="t-name" x="340" y="140" text-anchor="middle">SS12D00</text>
+
+  <!-- ESP32-C3 Super Mini -->
+  <g transform="translate(480 196)">
+    <rect x="0" y="0" width="180" height="424" rx="12" fill="#1F2025" stroke="#0E0E10" stroke-width="2"/>
+    <rect x="58" y="-16" width="64" height="34" rx="12" fill="#C6CBD2" stroke="#8E949C" stroke-width="2"/>
+    <rect x="70" y="-7" width="40" height="12" rx="6" fill="#4A4E55"/>
+    <rect x="60" y="34" width="60" height="60" rx="4" fill="#303139" stroke="#45474F"/>
+    <text x="90" y="60" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#A7ABB4">ESP32</text>
+    <text x="90" y="76" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#A7ABB4">-C3</text>
+    <rect x="14" y="44" width="20" height="16" rx="3" fill="#B9BFC7"/><circle cx="24" cy="52" r="4.5" fill="#3A3B40"/>
+    <rect x="146" y="44" width="20" height="16" rx="3" fill="#B9BFC7"/><circle cx="156" cy="52" r="4.5" fill="#3A3B40"/>
+    <text x="24" y="76" text-anchor="middle" style="font-size:9px;fill:#8B8F99">BOOT</text>
+    <text x="156" y="76" text-anchor="middle" style="font-size:9px;fill:#8B8F99">RST</text>
+    <!-- ceramic antenna -->
+    <rect x="50" y="390" width="80" height="20" rx="3" fill="#EDE6D6" stroke="#B9B09A"/>
+    <path d="M60 400 h8 v-5 h8 v10 h8 v-10 h8 v10 h8 v-10 h8 v5 h6" stroke="#B08D57" stroke-width="2"/>
+    <!-- onboard LED, GPIO8 -->
+    <rect x="146" y="390" width="14" height="9" rx="2" fill="#7EC8FF" stroke="#3E86C2"/>
+  </g>
+    <circle class="pad" cx="496" cy="300" r="6.5"/><circle class="hole" cx="496" cy="300" r="2.6"/>
+  <text class="t-pin" x="510" y="304.5">5V</text>
+    <circle class="pad" cx="496" cy="336" r="6.5"/><circle class="hole" cx="496" cy="336" r="2.6"/>
+  <text class="t-pin" x="510" y="340.5">GND</text>
+    <circle class="pad" cx="496" cy="372" r="6.5"/><circle class="hole" cx="496" cy="372" r="2.6"/>
+  <text class="t-pin" x="510" y="376.5">3V3</text>
+    <circle class="pad" cx="496" cy="408" r="6.5"/><circle class="hole" cx="496" cy="408" r="2.6"/>
+  <text class="t-pin-off" x="510" y="412.5">GPIO4</text>
+    <circle class="pad" cx="496" cy="444" r="6.5"/><circle class="hole" cx="496" cy="444" r="2.6"/>
+  <text class="t-pin" x="510" y="448.5">GPIO3</text>
+    <circle class="pad" cx="496" cy="480" r="6.5"/><circle class="hole" cx="496" cy="480" r="2.6"/>
+  <text class="t-pin-off" x="510" y="484.5">GPIO2</text>
+    <circle class="pad" cx="496" cy="516" r="6.5"/><circle class="hole" cx="496" cy="516" r="2.6"/>
+  <text class="t-pin-off" x="510" y="520.5">GPIO1</text>
+    <circle class="pad" cx="496" cy="552" r="6.5"/><circle class="hole" cx="496" cy="552" r="2.6"/>
+  <text class="t-pin-off" x="510" y="556.5">GPIO0</text>
+    <circle class="pad" cx="644" cy="300" r="6.5"/><circle class="hole" cx="644" cy="300" r="2.6"/>
+  <text class="t-pin" x="630" y="304.5" text-anchor="end">GPIO5</text>
+    <circle class="pad" cx="644" cy="336" r="6.5"/><circle class="hole" cx="644" cy="336" r="2.6"/>
+  <text class="t-pin" x="630" y="340.5" text-anchor="end">GPIO6</text>
+    <circle class="pad" cx="644" cy="372" r="6.5"/><circle class="hole" cx="644" cy="372" r="2.6"/>
+  <text class="t-pin" x="630" y="376.5" text-anchor="end">GPIO7</text>
+    <circle class="pad" cx="644" cy="408" r="6.5"/><circle class="hole" cx="644" cy="408" r="2.6"/>
+  <text class="t-pin-off" x="630" y="412.5" text-anchor="end">GPIO8</text>
+    <circle class="pad" cx="644" cy="444" r="6.5"/><circle class="hole" cx="644" cy="444" r="2.6"/>
+  <text class="t-pin-off" x="630" y="448.5" text-anchor="end">GPIO9</text>
+    <circle class="pad" cx="644" cy="480" r="6.5"/><circle class="hole" cx="644" cy="480" r="2.6"/>
+  <text class="t-pin" x="630" y="484.5" text-anchor="end">GPIO10</text>
+    <circle class="pad" cx="644" cy="516" r="6.5"/><circle class="hole" cx="644" cy="516" r="2.6"/>
+  <text class="t-pin" x="630" y="520.5" text-anchor="end">GPIO20</text>
+    <circle class="pad" cx="644" cy="552" r="6.5"/><circle class="hole" cx="644" cy="552" r="2.6"/>
+  <text class="t-pin" x="630" y="556.5" text-anchor="end">GPIO21</text>
+  <text class="t-name" x="570.0" y="166" text-anchor="middle">ESP32-C3 Super Mini</text>
+
+  <!-- ULN2003 driver board -->
+  <g transform="translate(800 150)">
+    <rect x="0" y="0" width="230" height="180" rx="10" fill="#2F8A57" stroke="#1F6640" stroke-width="2"/>
+    <text class="t-silk" x="62" y="30">ULN2003</text>
+    <rect x="62" y="48" width="104" height="42" rx="3" fill="#24252A"/>
+    <rect x="68" y="42" width="5" height="6" fill="#C9CED6"/><rect x="68" y="90" width="5" height="6" fill="#C9CED6"/>
+    <rect x="80.5" y="42" width="5" height="6" fill="#C9CED6"/><rect x="80.5" y="90" width="5" height="6" fill="#C9CED6"/>
+    <rect x="93" y="42" width="5" height="6" fill="#C9CED6"/><rect x="93" y="90" width="5" height="6" fill="#C9CED6"/>
+    <rect x="105.5" y="42" width="5" height="6" fill="#C9CED6"/><rect x="105.5" y="90" width="5" height="6" fill="#C9CED6"/>
+    <rect x="118" y="42" width="5" height="6" fill="#C9CED6"/><rect x="118" y="90" width="5" height="6" fill="#C9CED6"/>
+    <rect x="130.5" y="42" width="5" height="6" fill="#C9CED6"/><rect x="130.5" y="90" width="5" height="6" fill="#C9CED6"/>
+    <rect x="143" y="42" width="5" height="6" fill="#C9CED6"/><rect x="143" y="90" width="5" height="6" fill="#C9CED6"/>
+    <rect x="155.5" y="42" width="5" height="6" fill="#C9CED6"/><rect x="155.5" y="90" width="5" height="6" fill="#C9CED6"/>
+    <circle cx="70" cy="56" r="3" fill="#3A3B40"/>
+    <circle cx="76" cy="126" r="10" fill="#FF5A4E" opacity="0.18"/><rect x="70" y="121" width="12" height="10" rx="2" fill="#F0453A" stroke="#A82A22"/>
+    <circle cx="102" cy="126" r="10" fill="#FF5A4E" opacity="0.18"/><rect x="96" y="121" width="12" height="10" rx="2" fill="#F0453A" stroke="#A82A22"/>
+    <circle cx="128" cy="126" r="10" fill="#FF5A4E" opacity="0.18"/><rect x="122" y="121" width="12" height="10" rx="2" fill="#F0453A" stroke="#A82A22"/>
+    <circle cx="154" cy="126" r="10" fill="#FF5A4E" opacity="0.18"/><rect x="148" y="121" width="12" height="10" rx="2" fill="#F0453A" stroke="#A82A22"/>
+    <text x="114" y="156" text-anchor="middle" style="font-size:11px;fill:#CFE8D9">A  B  C  D</text>
+    <!-- white 5-pin motor socket -->
+    <rect x="200" y="36" width="34" height="108" rx="4" fill="#F5F3EE" stroke="#B9B3A6" stroke-width="2"/>
+    <rect x="208" y="45" width="14" height="10" rx="2" fill="#D9D4C8"/>
+    <rect x="208" y="65" width="14" height="10" rx="2" fill="#D9D4C8"/>
+    <rect x="208" y="85" width="14" height="10" rx="2" fill="#D9D4C8"/>
+    <rect x="208" y="105" width="14" height="10" rx="2" fill="#D9D4C8"/>
+    <rect x="208" y="125" width="14" height="10" rx="2" fill="#D9D4C8"/>
+    <text class="t-pin" x="29" y="54.5">IN1</text>
+    <text class="t-pin" x="29" y="84.5">IN2</text>
+    <text class="t-pin" x="29" y="114.5">IN3</text>
+    <text class="t-pin" x="29" y="144.5">IN4</text>
+    <text class="t-pin" x="43" y="19" style="font-size:15px">+</text>
+    <text class="t-pin" x="197" y="171" text-anchor="end" style="font-size:18px">-</text>
+  </g>
+    <circle class="pad" cx="815" cy="200" r="6.5"/><circle class="hole" cx="815" cy="200" r="2.6"/>
+    <circle class="pad" cx="815" cy="230" r="6.5"/><circle class="hole" cx="815" cy="230" r="2.6"/>
+    <circle class="pad" cx="815" cy="260" r="6.5"/><circle class="hole" cx="815" cy="260" r="2.6"/>
+    <circle class="pad" cx="815" cy="290" r="6.5"/><circle class="hole" cx="815" cy="290" r="2.6"/>
+    <circle class="pad" cx="830" cy="164" r="6.5"/><circle class="hole" cx="830" cy="164" r="2.6"/>
+    <circle class="pad" cx="1010" cy="316" r="6.5"/><circle class="hole" cx="1010" cy="316" r="2.6"/>
+  <text class="t-name" x="1030" y="136" text-anchor="end">stepper driver</text>
+
+  <!-- 28BYJ-48 stepper -->
+  <g transform="translate(1172 240)">
+    <rect x="-24" y="-88" width="48" height="176" rx="24" fill="#B8BEC6" stroke="#8E949C" stroke-width="2"/>
+    <circle cx="0" cy="-72" r="7" fill="#FBF8F1" stroke="#8E949C" stroke-width="2"/>
+    <circle cx="0" cy="72" r="7" fill="#FBF8F1" stroke="#8E949C" stroke-width="2"/>
+    <circle cx="0" cy="0" r="58" fill="#D3D7DE" stroke="#8E949C" stroke-width="2"/>
+    <circle cx="0" cy="0" r="46" fill="none" stroke="#BCC2CA" stroke-width="2"/>
+    <circle cx="10" cy="-16" r="17" fill="#E3E6EA" stroke="#9AA1AA" stroke-width="2"/>
+    <rect x="4" y="-22" width="12" height="12" rx="3" fill="#D2B35A" stroke="#A9883A" stroke-width="1.5"/>
+    <!-- blue cable cap -->
+    <rect x="-80" y="-30" width="34" height="60" rx="7" fill="#2F6FD0" stroke="#1E4E9A" stroke-width="2"/>
+  </g>
+  <text class="t-name" x="1172" y="352" text-anchor="middle">28BYJ-48 stepper</text>
+  <text class="t-note" x="1172" y="370" text-anchor="middle">5 V, plugs into the socket</text>
+
+  <!-- Sensirion SCD41 breakout -->
+  <g transform="translate(820 362)">
+    <rect x="0" y="0" width="150" height="112" rx="10" fill="#2E3A4B" stroke="#1C2530" stroke-width="2"/>
+    <rect x="72" y="10" width="58" height="58" rx="5" fill="#E4E7EB" stroke="#9AA1AA" stroke-width="2"/>
+    <rect x="82" y="20" width="38" height="38" rx="3" fill="#CDD2D8"/>
+    <circle cx="101" cy="39" r="7" fill="#5B6470"/>
+    <text class="t-silk" x="12" y="26" style="font-size:12px">SCD41</text>
+    <text class="t-pin" x="30" y="87" text-anchor="middle" style="font-size:12px">SDA</text>
+    <text class="t-pin" x="60" y="87" text-anchor="middle" style="font-size:12px">SCL</text>
+    <text class="t-pin" x="90" y="87" text-anchor="middle" style="font-size:12px">VDD</text>
+    <text class="t-pin" x="120" y="87" text-anchor="middle" style="font-size:12px">GND</text>
+  </g>
+    <circle class="pad" cx="850" cy="462" r="6.5"/><circle class="hole" cx="850" cy="462" r="2.6"/>
+    <circle class="pad" cx="880" cy="462" r="6.5"/><circle class="hole" cx="880" cy="462" r="2.6"/>
+    <circle class="pad" cx="910" cy="462" r="6.5"/><circle class="hole" cx="910" cy="462" r="2.6"/>
+    <circle class="pad" cx="940" cy="462" r="6.5"/><circle class="hole" cx="940" cy="462" r="2.6"/>
+  <text class="t-name" x="1048" y="402">Sensirion SCD41</text>
+  <text class="t-note" x="1048" y="420">CO₂ sensor, I2C</text>
+  <text class="t-note" x="1048" y="438">pins vary by board,</text>
+  <text class="t-note" x="1048" y="456">match them by name</text>
+
+  <!-- tactile push button -->
+  <g transform="translate(698 592)">
+    <rect x="8" y="50" width="4" height="20" fill="#B9BFC7"/><rect x="48" y="50" width="4" height="20" fill="#B9BFC7"/>
+    <rect x="0" y="0" width="60" height="56" rx="6" fill="#B9BFC7" stroke="#8E949C" stroke-width="2"/>
+    <rect x="6" y="6" width="48" height="44" rx="4" fill="#2C2D31"/>
+    <circle cx="30" cy="28" r="15" fill="#F2C230" stroke="#C4951C" stroke-width="2"/>
+  </g>
+  <text class="t-name" x="776" y="616">push button</text>
+  <text class="t-note" x="776" y="634">wake and flip</text>
+
+  <!-- ============================================ wires -->
+  <!-- each wire: background gap, dark edge, colored core -->
+
+  <g id="wires">
+    <!-- battery leads -->
+    <path class="w-gap" d="M110 450 L110 348"/>
+    <path d="M110 450 L110 348" stroke="#9E2B27" stroke-width="7.5"/>
+    <path d="M110 450 L110 348" stroke="#D7443E" stroke-width="4.5"/>
+    <circle cx="110" cy="348" r="4.6" fill="#D7443E" stroke="#9E2B27" stroke-width="2"/>
+    <path class="w-gap" d="M150 450 L150 348"/>
+    <path d="M150 450 L150 348" stroke="#121214" stroke-width="7.5"/>
+    <path d="M150 450 L150 348" stroke="#2E2E33" stroke-width="4.5"/>
+    <circle cx="150" cy="348" r="4.6" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <!-- OUT+ to switch, switch to 5V -->
+    <path class="w-gap" d="M236 274 L304 274 Q318 274 318 260 L318 216"/>
+    <path d="M236 274 L304 274 Q318 274 318 260 L318 216" stroke="#9E2B27" stroke-width="7.5"/>
+    <path d="M236 274 L304 274 Q318 274 318 260 L318 216" stroke="#D7443E" stroke-width="4.5"/>
+    <circle cx="236" cy="274" r="4.6" fill="#D7443E" stroke="#9E2B27" stroke-width="2"/>
+    <circle cx="318" cy="216" r="4.6" fill="#D7443E" stroke="#9E2B27" stroke-width="2"/>
+    <path class="w-gap" d="M340 216 L340 226 Q340 236 350 236 L436 236 Q450 236 450 222 L450 144 Q450 130 464 130 L816 130 Q830 130 830 144 L830 164"/>
+    <path d="M340 216 L340 226 Q340 236 350 236 L436 236 Q450 236 450 222 L450 144 Q450 130 464 130 L816 130 Q830 130 830 144 L830 164" stroke="#9E2B27" stroke-width="7.5"/>
+    <path d="M340 216 L340 226 Q340 236 350 236 L436 236 Q450 236 450 222 L450 144 Q450 130 464 130 L816 130 Q830 130 830 144 L830 164" stroke="#D7443E" stroke-width="4.5"/>
+    <circle cx="340" cy="216" r="4.6" fill="#D7443E" stroke="#9E2B27" stroke-width="2"/>
+    <circle cx="830" cy="164" r="4.6" fill="#D7443E" stroke="#9E2B27" stroke-width="2"/>
+    <path class="w-gap" d="M450 236 L450 286 Q450 300 464 300 L496 300"/>
+    <path d="M450 236 L450 286 Q450 300 464 300 L496 300" stroke="#9E2B27" stroke-width="7.5"/>
+    <path d="M450 236 L450 286 Q450 300 464 300 L496 300" stroke="#D7443E" stroke-width="4.5"/>
+    <circle cx="496" cy="300" r="4.6" fill="#D7443E" stroke="#9E2B27" stroke-width="2"/>
+    <circle cx="450" cy="236" r="6.5" fill="#D7443E" stroke="#9E2B27" stroke-width="2"/>
+    <!-- ground: OUT- to ESP GND, then the bottom run -->
+    <path class="w-gap" d="M236 336 L496 336"/>
+    <path d="M236 336 L496 336" stroke="#121214" stroke-width="7.5"/>
+    <path d="M236 336 L496 336" stroke="#2E2E33" stroke-width="4.5"/>
+    <circle cx="236" cy="336" r="4.6" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <circle cx="496" cy="336" r="4.6" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <path class="w-gap" d="M410 336 L410 726 Q410 740 424 740 L996 740 Q1010 740 1010 726 L1010 316"/>
+    <path d="M410 336 L410 726 Q410 740 424 740 L996 740 Q1010 740 1010 726 L1010 316" stroke="#121214" stroke-width="7.5"/>
+    <path d="M410 336 L410 726 Q410 740 424 740 L996 740 Q1010 740 1010 726 L1010 316" stroke="#2E2E33" stroke-width="4.5"/>
+    <circle cx="1010" cy="316" r="4.6" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <!-- 3V3 and GPIO3 around the bottom -->
+    <path class="w-gap" d="M496 372 L449 372 Q435 372 435 386 L435 701 Q435 715 449 715 L896 715 Q910 715 910 701 L910 462"/>
+    <path d="M496 372 L449 372 Q435 372 435 386 L435 701 Q435 715 449 715 L896 715 Q910 715 910 701 L910 462" stroke="#B4631A" stroke-width="7.5"/>
+    <path d="M496 372 L449 372 Q435 372 435 386 L435 701 Q435 715 449 715 L896 715 Q910 715 910 701 L910 462" stroke="#E8892B" stroke-width="4.5"/>
+    <circle cx="496" cy="372" r="4.6" fill="#E8892B" stroke="#B4631A" stroke-width="2"/>
+    <circle cx="910" cy="462" r="4.6" fill="#E8892B" stroke="#B4631A" stroke-width="2"/>
+    <path class="w-gap" d="M496 444 L474 444 Q460 444 460 458 L460 676 Q460 690 474 690 L698 690 Q712 690 712 676 L712 662"/>
+    <path d="M496 444 L474 444 Q460 444 460 458 L460 676 Q460 690 474 690 L698 690 Q712 690 712 676 L712 662" stroke="#8D939B" stroke-width="7.5"/>
+    <path d="M496 444 L474 444 Q460 444 460 458 L460 676 Q460 690 474 690 L698 690 Q712 690 712 676 L712 662" stroke="#FFFFFF" stroke-width="4.5"/>
+    <circle cx="496" cy="444" r="4.6" fill="#FFFFFF" stroke="#8D939B" stroke-width="2"/>
+    <circle cx="712" cy="662" r="4.6" fill="#FFFFFF" stroke="#8D939B" stroke-width="2"/>
+    <!-- ground branches -->
+    <path class="w-gap" d="M940 740 L940 462"/>
+    <path d="M940 740 L940 462" stroke="#121214" stroke-width="7.5"/>
+    <path d="M940 740 L940 462" stroke="#2E2E33" stroke-width="4.5"/>
+    <circle cx="940" cy="462" r="4.6" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <path class="w-gap" d="M744 662 L744 740"/>
+    <path d="M744 662 L744 740" stroke="#121214" stroke-width="7.5"/>
+    <path d="M744 662 L744 740" stroke="#2E2E33" stroke-width="4.5"/>
+    <circle cx="744" cy="662" r="4.6" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <circle cx="410" cy="336" r="6.5" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <circle cx="940" cy="740" r="6.5" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <circle cx="744" cy="740" r="6.5" fill="#2E2E33" stroke="#121214" stroke-width="2"/>
+    <!-- stepper signals -->
+    <path class="w-gap" d="M644 300 L676 300 Q690 300 690 286 L690 214 Q690 200 704 200 L815 200"/>
+    <path d="M644 300 L676 300 Q690 300 690 286 L690 214 Q690 200 704 200 L815 200" stroke="#12705F" stroke-width="7.5"/>
+    <path d="M644 300 L676 300 Q690 300 690 286 L690 214 Q690 200 704 200 L815 200" stroke="#1E9E8A" stroke-width="4.5"/>
+    <circle cx="644" cy="300" r="4.6" fill="#1E9E8A" stroke="#12705F" stroke-width="2"/>
+    <circle cx="815" cy="200" r="4.6" fill="#1E9E8A" stroke="#12705F" stroke-width="2"/>
+    <path class="w-gap" d="M644 336 L696 336 Q710 336 710 322 L710 244 Q710 230 724 230 L815 230"/>
+    <path d="M644 336 L696 336 Q710 336 710 322 L710 244 Q710 230 724 230 L815 230" stroke="#563B8E" stroke-width="7.5"/>
+    <path d="M644 336 L696 336 Q710 336 710 322 L710 244 Q710 230 724 230 L815 230" stroke="#7D58C4" stroke-width="4.5"/>
+    <circle cx="644" cy="336" r="4.6" fill="#7D58C4" stroke="#563B8E" stroke-width="2"/>
+    <circle cx="815" cy="230" r="4.6" fill="#7D58C4" stroke="#563B8E" stroke-width="2"/>
+    <path class="w-gap" d="M644 372 L716 372 Q730 372 730 358 L730 274 Q730 260 744 260 L815 260"/>
+    <path d="M644 372 L716 372 Q730 372 730 358 L730 274 Q730 260 744 260 L815 260" stroke="#9C2C63" stroke-width="7.5"/>
+    <path d="M644 372 L716 372 Q730 372 730 358 L730 274 Q730 260 744 260 L815 260" stroke="#D6458C" stroke-width="4.5"/>
+    <circle cx="644" cy="372" r="4.6" fill="#D6458C" stroke="#9C2C63" stroke-width="2"/>
+    <circle cx="815" cy="260" r="4.6" fill="#D6458C" stroke="#9C2C63" stroke-width="2"/>
+    <path class="w-gap" d="M644 480 L736 480 Q750 480 750 466 L750 304 Q750 290 764 290 L815 290"/>
+    <path d="M644 480 L736 480 Q750 480 750 466 L750 304 Q750 290 764 290 L815 290" stroke="#5E463A" stroke-width="7.5"/>
+    <path d="M644 480 L736 480 Q750 480 750 466 L750 304 Q750 290 764 290 L815 290" stroke="#8B6A55" stroke-width="4.5"/>
+    <circle cx="644" cy="480" r="4.6" fill="#8B6A55" stroke="#5E463A" stroke-width="2"/>
+    <circle cx="815" cy="290" r="4.6" fill="#8B6A55" stroke="#5E463A" stroke-width="2"/>
+    <!-- I2C -->
+    <path class="w-gap" d="M644 516 L836 516 Q850 516 850 502 L850 462"/>
+    <path d="M644 516 L836 516 Q850 516 850 502 L850 462" stroke="#1E5698" stroke-width="7.5"/>
+    <path d="M644 516 L836 516 Q850 516 850 502 L850 462" stroke="#2F7FD8" stroke-width="4.5"/>
+    <circle cx="644" cy="516" r="4.6" fill="#2F7FD8" stroke="#1E5698" stroke-width="2"/>
+    <circle cx="850" cy="462" r="4.6" fill="#2F7FD8" stroke="#1E5698" stroke-width="2"/>
+    <path class="w-gap" d="M644 552 L866 552 Q880 552 880 538 L880 462"/>
+    <path d="M644 552 L866 552 Q880 552 880 538 L880 462" stroke="#A88515" stroke-width="7.5"/>
+    <path d="M644 552 L866 552 Q880 552 880 538 L880 462" stroke="#F2C230" stroke-width="4.5"/>
+    <circle cx="644" cy="552" r="4.6" fill="#F2C230" stroke="#A88515" stroke-width="2"/>
+    <circle cx="880" cy="462" r="4.6" fill="#F2C230" stroke="#A88515" stroke-width="2"/>
+    <!-- motor cable: blue, pink, yellow, orange, red -->
+    <path class="w-gap" d="M1026 200 C1056 200 1062 216 1092 216" style="stroke-width:9"/>
+    <path d="M1026 200 C1056 200 1062 216 1092 216" stroke="#1E4E9A" stroke-width="6"/>
+    <path d="M1026 200 C1056 200 1062 216 1092 216" stroke="#2F6FD0" stroke-width="3.6"/>
+    <path class="w-gap" d="M1026 220 C1056 220 1062 228 1092 228" style="stroke-width:9"/>
+    <path d="M1026 220 C1056 220 1062 228 1092 228" stroke="#B85E82" stroke-width="6"/>
+    <path d="M1026 220 C1056 220 1062 228 1092 228" stroke="#EE8FB4" stroke-width="3.6"/>
+    <path class="w-gap" d="M1026 240 C1056 240 1062 240 1092 240" style="stroke-width:9"/>
+    <path d="M1026 240 C1056 240 1062 240 1092 240" stroke="#A88515" stroke-width="6"/>
+    <path d="M1026 240 C1056 240 1062 240 1092 240" stroke="#F2C230" stroke-width="3.6"/>
+    <path class="w-gap" d="M1026 260 C1056 260 1062 252 1092 252" style="stroke-width:9"/>
+    <path d="M1026 260 C1056 260 1062 252 1092 252" stroke="#B4631A" stroke-width="6"/>
+    <path d="M1026 260 C1056 260 1062 252 1092 252" stroke="#E8892B" stroke-width="3.6"/>
+    <path class="w-gap" d="M1026 280 C1056 280 1062 264 1092 264" style="stroke-width:9"/>
+    <path d="M1026 280 C1056 280 1062 264 1092 264" stroke="#9E2B27" stroke-width="6"/>
+    <path d="M1026 280 C1056 280 1062 264 1092 264" stroke="#D7443E" stroke-width="3.6"/>
+  </g>
+
+  <!-- ============================================ notes -->
+  <text class="t-bus" x="466" y="120" fill="#D7443E" style="fill:#D7443E">5 V</text>
+  <text class="t-bus" x="426" y="762" style="fill:#2E2E33">GND</text>
+
+  <!-- switch note -->
+  <text class="t-note" x="44" y="168"><tspan style="font-weight:700;fill:#34322D">Switch after the charger:</tspan></text>
+  <text class="t-note" x="44" y="186">the cell still charges</text>
+  <text class="t-note" x="44" y="204">with alpiste switched off.</text>
+
+  <!-- LED note -->
+  <text class="t-note" x="570.0" y="642" text-anchor="middle">onboard LED on GPIO8</text>
+  <text class="t-note" x="570.0" y="660" text-anchor="middle">blinks the error codes</text>
+
+  <!-- ============================================ legend -->
+  <g id="legend">
+    <text class="t-name" x="1062" y="548">wire colors</text>
+    <path d="M1064 578 h34" stroke="#9E2B27" stroke-width="7.5"/><path d="M1064 578 h34" stroke="#D7443E" stroke-width="4.5"/>
+    <text class="t-leg" x="1112" y="583">+V battery, 5 V</text>
+    <path d="M1064 605 h34" stroke="#121214" stroke-width="7.5"/><path d="M1064 605 h34" stroke="#2E2E33" stroke-width="4.5"/>
+    <text class="t-leg" x="1112" y="610">GND</text>
+    <path d="M1064 632 h34" stroke="#B4631A" stroke-width="7.5"/><path d="M1064 632 h34" stroke="#E8892B" stroke-width="4.5"/>
+    <text class="t-leg" x="1112" y="637">3V3</text>
+    <path d="M1066 652 v14" stroke="#12705F" stroke-width="7.5"/><path d="M1066 652 v14" stroke="#1E9E8A" stroke-width="4.5"/>
+    <path d="M1076 652 v14" stroke="#563B8E" stroke-width="7.5"/><path d="M1076 652 v14" stroke="#7D58C4" stroke-width="4.5"/>
+    <path d="M1086 652 v14" stroke="#9C2C63" stroke-width="7.5"/><path d="M1086 652 v14" stroke="#D6458C" stroke-width="4.5"/>
+    <path d="M1096 652 v14" stroke="#5E463A" stroke-width="7.5"/><path d="M1096 652 v14" stroke="#8B6A55" stroke-width="4.5"/>
+    <text class="t-leg" x="1112" y="664">IN1 to IN4</text>
+    <path d="M1064 686 h34" stroke="#1E5698" stroke-width="7.5"/><path d="M1064 686 h34" stroke="#2F7FD8" stroke-width="4.5"/>
+    <text class="t-leg" x="1112" y="691">SDA (I2C data)</text>
+    <path d="M1064 713 h34" stroke="#A88515" stroke-width="7.5"/><path d="M1064 713 h34" stroke="#F2C230" stroke-width="4.5"/>
+    <text class="t-leg" x="1112" y="718">SCL (I2C clock)</text>
+    <path d="M1064 740 h34" stroke="#8D939B" stroke-width="7.5"/><path d="M1064 740 h34" stroke="#FFFFFF" stroke-width="4.5"/>
+    <text class="t-leg" x="1112" y="745">button</text>
+  </g>
+</svg>
